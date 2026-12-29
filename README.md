@@ -169,9 +169,9 @@
 
 <picture><source media="(prefers-color-scheme: dark) and (max-width: 700px)" srcset="./assets/dark/title-activity-phone.svg"><source media="(max-width: 700px)" srcset="./assets/light/title-activity-phone.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/title-activity.svg"><img src="./assets/light/title-activity.svg" width="100%" alt="Shipping ideas by night"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/heatmap.svg"><img src="./assets/light/heatmap.svg" width="100%" alt="316 contributions in the past year"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/heatmap.svg"><img src="./assets/light/heatmap.svg" width="100%" alt="317 contributions in the past year"></picture>
 
-<picture><source media="(prefers-color-scheme: dark) and (max-width: 700px)" srcset="./assets/dark/totals-phone.svg"><source media="(max-width: 700px)" srcset="./assets/light/totals-phone.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/totals.svg"><img src="./assets/light/totals.svg" width="100%" alt="Pull requests: 17, Merged: 16, Commits: 94, Issues: 0, Contributed to: 0, rank C"></picture>
+<picture><source media="(prefers-color-scheme: dark) and (max-width: 700px)" srcset="./assets/dark/totals-phone.svg"><source media="(max-width: 700px)" srcset="./assets/light/totals-phone.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/totals.svg"><img src="./assets/light/totals.svg" width="100%" alt="Pull requests: 17, Merged: 16, Commits: 95, Issues: 0, Contributed to: 0, rank C"></picture>
 
 <br><br>
 
