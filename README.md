@@ -72,12 +72,12 @@
 
   STACK: DATABASES
   [x] PostgreSQL
+  [x] MySQL
   [x] pgvector
   [x] Qdrant
   [x] ChromaDB
   [x] Redis
   [ ] FAISS
-  [ ] MySQL
 
   STACK: INFRA
   [x] Docker
@@ -163,7 +163,7 @@
 
 <picture><source media="(prefers-color-scheme: dark) and (max-width: 700px)" srcset="./assets/dark/title-tech-stack-phone.svg"><source media="(max-width: 700px)" srcset="./assets/light/title-tech-stack-phone.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/title-tech-stack.svg"><img src="./assets/light/title-tech-stack.svg" width="100%" alt="Tech stack"></picture>
 
-<picture><source media="(prefers-color-scheme: dark) and (max-width: 700px)" srcset="./assets/dark/stack-phone.svg"><source media="(max-width: 700px)" srcset="./assets/light/stack-phone.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/stack.svg"><img src="./assets/light/stack.svg" width="100%" alt="Python, TypeScript, JavaScript, Bash, LangGraph, LangChain, LlamaIndex, MCP, A2A Protocol, OpenAI API, Anthropic API, Mistral API, Hugging Face, Ollama, vLLM, FastAPI, Next.js, React, Tailwind, Node.js, Pydantic, SQLAlchemy, Streamlit, PostgreSQL, pgvector, Qdrant, ChromaDB, Redis, Docker, Kubernetes, Helm, AWS, Azure, GitHub Actions"></picture>
+<picture><source media="(prefers-color-scheme: dark) and (max-width: 700px)" srcset="./assets/dark/stack-phone.svg"><source media="(max-width: 700px)" srcset="./assets/light/stack-phone.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/stack.svg"><img src="./assets/light/stack.svg" width="100%" alt="Python, TypeScript, JavaScript, Bash, LangGraph, LangChain, LlamaIndex, MCP, A2A Protocol, OpenAI API, Anthropic API, Mistral API, Hugging Face, Ollama, vLLM, FastAPI, Next.js, React, Tailwind, Node.js, Pydantic, SQLAlchemy, Streamlit, PostgreSQL, MySQL, pgvector, Qdrant, ChromaDB, Redis, Docker, Kubernetes, Helm, AWS, Azure, GitHub Actions"></picture>
 
 <br><br>
 
