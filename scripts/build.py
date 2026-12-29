@@ -50,11 +50,6 @@ FOCUS = [
     ("Production AI", "AI infrastructure and deployment, LLM evaluation and observability, guardrails, reliability, and model adaptation."),
     ("Research and experimentation", "Fine-tuning, LoRA / QLoRA, model optimisation, and emerging AI research."),
 ]
-# The short version, shown left of the GIF when "side by side" is on.
-SHORT_ABOUT = ("👋", "About me", "I engineer intelligent systems: **agentic AI, LLM apps and full-stack software**, from orchestration to deployment.")
-SHORT_FOCUS = ("⚡", "Right now", [("🤖", "Multi-agent systems, MCP and A2A"), ("📚", "Advanced RAG and local LLMs"),
-                                  ("🛡️", "LLM evaluation and guardrails"), ("🧪", "Fine-tuning with LoRA / QLoRA")])
-
 # -------------------------------------------------------------------- colors
 
 THEMES = {
@@ -74,20 +69,38 @@ def read_panel(text):
     match = re.search(r"<!--(.*?)-->", text, re.S)
     if not match or "CONTROL PANEL" not in match.group(1):
         sys.exit("README.md must start with the CONTROL PANEL comment")
-    panel, group = {}, None
+    panel, group = {"LEFT CARD": []}, None
     for line in match.group(1).splitlines():
         line = line.strip()
         switch = re.match(r"\[\s*([xX]?)\s*\]\s*(.+)", line)
-        if switch and group:
-            name, _, value = (part.strip() for part in switch.group(2).partition(" = "))
-            panel[group].append((name, bool(switch.group(1)), value or None))
-        elif re.fullmatch(r"(SECTIONS|STATS|CONTACT|STACK: .+)", line):
+        if re.fullmatch(r"(SECTIONS|LEFT CARD|STATS|CONTACT|STACK: .+)", line):
             group = line
             panel[group] = []
+        elif group == "LEFT CARD":
+            panel[group].append(line)
+        elif switch and group:
+            name, _, value = (part.strip() for part in switch.group(2).partition(" = "))
+            panel[group].append((name, bool(switch.group(1)), value or None))
     missing = {"SECTIONS", "STATS", "CONTACT"} - panel.keys()
     if missing:
         sys.exit(f"control panel is missing: {', '.join(sorted(missing))}")
     return panel
+
+
+def read_card(lines):
+    """[(kind, text), ...]: '# ' starts a heading, '- ' a point, anything else is text. A blank line ends a paragraph."""
+    items, previous = [], ""
+    for line in lines:
+        if line.startswith("# "):
+            items.append(("heading", line[2:].strip()))
+        elif re.match(r"[-*•] ", line):
+            items.append(("point", line[2:].strip()))
+        elif line and previous and items[-1][0] != "heading":
+            items[-1] = (items[-1][0], f"{items[-1][1]} {line}")
+        elif line:
+            items.append(("text", line))
+        previous = line
+    return items
 
 
 def enabled(panel, group):
@@ -187,7 +200,8 @@ def slug_for(name):
 
 
 def load_icon(name, cache):
-    """(path, brand color), or None when Simple Icons has no such logo. Finds are cached in icons.json."""
+    """{"path", "color"}, or None when Simple Icons has no such logo. Finds are cached in icons.json.
+    A logo with several colors is stored there by hand as {"view": [x, y, width, height], "paths": [[path, color], ...]}."""
     slug = slug_for(name)
     if slug not in cache:
         try:
@@ -199,7 +213,7 @@ def load_icon(name, cache):
             return None
         cache[slug] = {"path": re.search(r'<path d="([^"]+)"', svg).group(1),
                        "color": re.search(r'<svg fill="(#[0-9A-Fa-f]{6})"', svg).group(1)}
-    return cache[slug]["path"], cache[slug]["color"]
+    return cache[slug]
 
 
 def luminance(color):
@@ -210,7 +224,13 @@ def luminance(color):
 
 def draw_icon(icon, x, y, size, theme, background):
     """A logo in its brand color, or in the text color when the brand color would vanish on the background."""
-    path, color = icon
+    if "paths" in icon:
+        left, top, w, h = icon["view"]
+        scale = size / max(w, h)
+        paths = "".join(f'<path d="{path}" fill="{color}"/>' for path, color in icon["paths"])
+        return (f'<g transform="translate({x + (size - w * scale) / 2:.2f},{y + (size - h * scale) / 2:.2f}) '
+                f'scale({scale:.4f}) translate({-left},{-top})">{paths}</g>')
+    path, color = icon["path"], icon["color"]
     low, high = sorted((luminance(color), luminance(background)))
     if (high + 0.05) / (low + 0.05) < 1.9 and color.upper() != "#F7DF1E":
         color = "#111111" if luminance(background) > 0.5 else "#F2F2F2"
@@ -226,7 +246,13 @@ FALLBACK = {"R": f"'Segoe UI',Helvetica,Arial,{EMOJI},sans-serif", "J": "Consola
 
 def width(text, font, size, spacing=0.0):
     table = FONTS[font]["widths"]
-    return sum(table.get(char, 0.62) * size + spacing for char in text)
+
+    def share(char):
+        if char in "\ufe0f\u200d":  # invisible parts of an emoji
+            return 0
+        return table.get(char, 1.3 if ord(char) >= 0x2190 else 0.62)
+
+    return sum(share(char) * size + spacing for char in text)
 
 
 def label(x, y, text, font, size, color, spacing=0.0, anchor="start"):
@@ -326,19 +352,34 @@ def focus(theme, w):
     return svg(w, math.ceil(len(FOCUS) / columns) * (h + 20) - 20, "".join(body), "RS")
 
 
-def short(theme, gap):
-    """The left 40% of the side by side layout: exactly as tall as the 16:9 GIF next to it, with the gap built in."""
-    h, card, x = 406, 480 - gap, 28
-    emoji, title, line = SHORT_ABOUT
-    body = [surface(0, 0, card, h, 18, theme, "s"), label(x, 54, emoji, "S", 21, theme["text"]),
-            label(x + 34, 54, title, "S", 23, theme["text"], -0.5)]
-    drawing, y = rich_text(x, 93, line, 19, 29, card - 2 * x, theme)
-    emoji, title, items = SHORT_FOCUS
-    y += 54
-    body += [drawing, label(x, y, emoji, "S", 21, theme["text"]), label(x + 34, y, title, "S", 23, theme["text"], -0.5)]
-    for i, (emoji, item) in enumerate(items):
-        body += [label(x, y + 40 + i * 35, emoji, "R", 19, theme["text"]), label(x + 34, y + 40 + i * 35, item, "R", 19, theme["muted"])]
-    return svg(480, h, "".join(body), "RS")
+def card_body(items, size, room, theme):
+    """The card's text at one font size. Returns the drawing and the y of the last line."""
+    x, y, previous, body = 28, 28 - 0.45 * size, None, []
+    step = {("heading", None): 1.8, ("text", None): 1.6, ("point", None): 1.6, ("text", "heading"): 2, ("point", "heading"): 2.1,
+            ("point", "point"): 1.85}
+    for kind, text in items:
+        y += step.get((kind, previous), 2.8 if kind == "heading" else 2) * size
+        if kind == "heading":
+            drawing, y = label(x, y, text, "S", round(size * 1.2, 1), theme["text"], -0.5), y
+        elif kind == "point":
+            body.append(f'<circle cx="{x + 4}" cy="{y - size * 0.34:.1f}" r="3" fill="{theme["accent"]}"/>')
+            drawing, y = rich_text(x + 20, y, text, size, 1.4 * size, room - 20, theme)
+        else:
+            drawing, y = rich_text(x, y, text, size, 1.53 * size, room, theme)
+        body.append(drawing)
+        previous = kind
+    return "".join(body), y
+
+
+def short(items, theme, gap):
+    """The left 40% of the side by side layout: exactly as tall as the 16:9 GIF next to it, with the gap built in.
+    The text takes the largest size that fits."""
+    h, card = 406, 480 - gap
+    for half_points in range(42, 25, -1):
+        body, last = card_body(items, half_points / 2, card - 56, theme)
+        if last <= h - 28:
+            return svg(480, h, surface(0, 0, card, h, 18, theme, "s") + body, "RS")
+    sys.exit("LEFT CARD has too much text to fit next to the GIF. Shorten it a little")
 
 
 def tech_stack(groups, icons, theme, w):
@@ -510,8 +551,12 @@ def build():
     if not has_gif and sections & {"gif", "side by side"}:
         print(f"{GIF} does not exist, so the GIF is left out")
     if "side by side" in sections and has_gif:
-        alt = " ".join([SHORT_ABOUT[2].replace("**", ""), SHORT_FOCUS[1] + ":", ", ".join(item for _, item in SHORT_FOCUS[2])])
-        card = panel_image("short", alt, lambda theme: short(theme, 14), lambda theme: short(theme, 0),
+        items = read_card(panel["LEFT CARD"])
+        if not items:
+            sys.exit("LEFT CARD is empty. Write some text under it, or switch side by side off")
+        card = panel_image("short", " ".join(f"{text}:" if kind == "heading" else f"{text}." if kind == "point" else text
+                                             for kind, text in items).replace("**", ""),
+                           lambda theme: short(items, theme, 14), lambda theme: short(items, theme, 0),
                            size='width="39.9%"', phone_size='width="100%" ')
         blocks.append(f'{card}<picture><source media="(max-width: 700px)" width="100%" srcset="./{GIF}">'
                       f'<img src="./{GIF}" width="60%" alt="{gif_alt}"></picture>')

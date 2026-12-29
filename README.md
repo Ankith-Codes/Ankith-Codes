@@ -5,9 +5,8 @@
   Change a switch, commit, and the page rebuilds itself in about a minute.
   Full guide: SETTINGS.md in this repo.
   Tools, stats and contacts appear in the order they are listed here.
-  To change wording, edit the "your words" part of scripts/build.py.
 
-  "side by side" puts a short about me on the left and the gif on the right.
+  "side by side" puts the LEFT CARD text on the left and the gif on the right.
   While it is on, it replaces gif, about me and current focus.
 
   SECTIONS
@@ -19,6 +18,20 @@
   [x] tech stack
   [x] activity
   [x] contact
+
+  LEFT CARD is the block next to the gif. Write anything you like under it:
+  "# " starts a heading, "- " starts a key point, **bright** makes words stand out.
+  The text resizes itself to fit.
+
+  LEFT CARD
+  # About me
+  I engineer intelligent systems: **agentic AI, LLM apps and full-stack software**, from orchestration to deployment.
+
+  # Currently
+  - Multi-agent systems, MCP and A2A
+  - Advanced RAG and local LLMs
+  - LLM evaluation and guardrails
+  - Fine-tuning with LoRA / QLoRA
 
   STATS
   [x] heatmap
@@ -158,7 +171,7 @@
 
 <picture><source media="(prefers-color-scheme: dark) and (max-width: 700px)" srcset="./assets/dark/intro-phone.svg"><source media="(max-width: 700px)" srcset="./assets/light/intro-phone.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/intro.svg"><img src="./assets/light/intro.svg" width="100%" alt="Hello World ! 👋, I&#x27;m Ankith. AI Stack Developer by Day ☀️ Shipping ideas by Night 🌙"></picture>
 
-<picture><source media="(prefers-color-scheme: dark) and (max-width: 700px)" width="100%" srcset="./assets/dark/short-phone.svg"><source media="(max-width: 700px)" width="100%" srcset="./assets/light/short-phone.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/short.svg"><img src="./assets/light/short.svg" width="39.9%" alt="I engineer intelligent systems: agentic AI, LLM apps and full-stack software, from orchestration to deployment. Right now: Multi-agent systems, MCP and A2A, Advanced RAG and local LLMs, LLM evaluation and guardrails, Fine-tuning with LoRA / QLoRA"></picture><picture><source media="(max-width: 700px)" width="100%" srcset="./assets/hero.gif"><img src="./assets/hero.gif" width="60%" alt="Pixel art of a developer coding at night above a city"></picture>
+<picture><source media="(prefers-color-scheme: dark) and (max-width: 700px)" width="100%" srcset="./assets/dark/short-phone.svg"><source media="(max-width: 700px)" width="100%" srcset="./assets/light/short-phone.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/short.svg"><img src="./assets/light/short.svg" width="39.9%" alt="About me: I engineer intelligent systems: agentic AI, LLM apps and full-stack software, from orchestration to deployment. Currently: Multi-agent systems, MCP and A2A. Advanced RAG and local LLMs. LLM evaluation and guardrails. Fine-tuning with LoRA / QLoRA."></picture><picture><source media="(max-width: 700px)" width="100%" srcset="./assets/hero.gif"><img src="./assets/hero.gif" width="60%" alt="Pixel art of a developer coding at night above a city"></picture>
 
 <br><br>
 

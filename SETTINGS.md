@@ -5,7 +5,8 @@ Everything on the page is controlled from two files. You never need to touch the
 | I want to change | Edit this |
 |---|---|
 | What is shown: sections, stats, tools, contacts, layout | The control panel at the top of `README.md` |
-| The wording: intro, about me, right now, headings | The "your words" part at the top of `scripts/build.py` |
+| The block next to the GIF: about me, currently | `LEFT CARD` in the control panel of `README.md` |
+| Other wording: intro, section headings | The "your words" part at the top of `scripts/build.py` |
 | The GIF | Replace `assets/hero.gif` |
 | The blue | `accent` and `heat` in the "colors" part of `scripts/build.py` |
 
@@ -16,7 +17,7 @@ Everything on the page is controlled from two files. You never need to touch the
 3. Click **Commit changes**.
 4. Wait about a minute, then reload the profile.
 
-For wording, do the same in [scripts/build.py](https://github.com/DevJarvis11/DevJarvis11/edit/main/scripts/build.py).
+For the other wording, do the same in [scripts/build.py](https://github.com/DevJarvis11/DevJarvis11/edit/main/scripts/build.py).
 
 ## The control panel
 
@@ -32,7 +33,7 @@ For wording, do the same in [scripts/build.py](https://github.com/DevJarvis11/De
 | Rename a row | Change the name after `STACK:` |
 | Reorder tools, stats or contacts | Move the line up or down |
 | Add a contact | `[x] Portfolio = https://example.com` |
-| Put the GIF and a short about me side by side | `[x] side by side` |
+| Put the GIF next to the `LEFT CARD` text | `[x] side by side` |
 | Use a full width GIF with the long about me and current focus | `[ ] side by side` |
 
 - A tool's logo is found by its name. If there is no logo, the name still shows.
@@ -40,19 +41,42 @@ For wording, do the same in [scripts/build.py](https://github.com/DevJarvis11/De
 - The first contact that is on gets the highlighted button.
 - Section and stat names must stay as they are. Only change their `[x]` or `[ ]`.
 
-## The wording
+## The block next to the GIF
 
-All of it is at the top of `scripts/build.py`:
+Find `LEFT CARD` in the control panel and write what you like under it:
+
+```
+LEFT CARD
+# About me
+I engineer intelligent systems: **agentic AI and LLM apps**, from orchestration to deployment.
+
+# Currently
+- Multi-agent systems, MCP and A2A
+- Advanced RAG and local LLMs
+```
+
+| Start a line with | You get |
+|---|---|
+| `# ` | A heading |
+| `- ` | A key point with a blue dot |
+| Nothing | Normal text |
+
+- Put `**` around words to make them bright.
+- Add, remove, rename or reorder headings and points freely. Emojis work too.
+- The text shrinks or grows to fit. If there is far too much, the build stops and tells you.
+- Don't type `-->` in the text. It would end the control panel early.
+
+## The other wording
+
+It is at the top of `scripts/build.py`:
 
 | Name in the file | Where it shows |
 |---|---|
 | `INTRO` | The greeting and the two lines under it |
-| `SHORT_ABOUT`, `SHORT_FOCUS` | The card next to the GIF (side by side on) |
 | `ABOUT`, `FOCUS` | The long about me and current focus (side by side off) |
 | `HEADINGS` | The title and small label of each section |
 
-Change only the text inside the quotes. Put `**` around words to make them bright in `ABOUT` and `SHORT_ABOUT`.
-The card next to the GIF has room for about 150 characters of about me and four short lines under it.
+Change only the text inside the quotes. Put `**` around words to make them bright in `ABOUT`.
 
 ## The GIF
 
@@ -89,6 +113,8 @@ To refresh now, open [Build profile](https://github.com/DevJarvis11/DevJarvis11/
 |---|---|
 | `unknown switch in SECTIONS or STATS` | A section or stat name was changed. Restore its spelling |
 | `CONTACT: ... needs ' = https://...'` | Add ` = ` and the full link after the contact's name |
+| `LEFT CARD has too much text` | Shorten the block next to the GIF |
+| `LEFT CARD is empty` | Write some text under `LEFT CARD`, or switch `side by side` off |
 | `README.md must keep one PAGE:START and one PAGE:END marker` | Restore those two lines at the bottom of `README.md` |
 | `SyntaxError` | A quote or comma was removed in `scripts/build.py` |
 
