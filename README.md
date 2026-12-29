@@ -3,6 +3,7 @@
 
   [x] = on    [ ] = off
   Change a switch, commit, and the page rebuilds itself in about a minute.
+  Full guide: SETTINGS.md in this repo.
   Tools, stats and contacts appear in the order they are listed here.
   To change wording, edit the "your words" part of scripts/build.py.
 
