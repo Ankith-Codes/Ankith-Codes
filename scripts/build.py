@@ -195,7 +195,7 @@ SLUGS = {"bash": "gnubash", "mcp": "modelcontextprotocol", "rxjs": "reactivex", 
          "email": "gmail", "portfolio": "googlechrome", "website": "googlechrome", "c#": "csharp", "argo cd": "argo",
          "openai api": "openai", "openai codex": "openai", "anthropic api": "anthropic", "mistral api": "mistralai",
          "aws": "amazonwebservices", "azure": "microsoftazure", "vs code": "visualstudiocode", "pip": "pypi",
-         "docker compose": "docker"}
+         "docker compose": "docker", "pgvector": "postgresql"}
 
 
 def slug_for(name):
@@ -206,7 +206,8 @@ def slug_for(name):
 
 def load_icon(name, cache):
     """{"path", "color"}, or None when Simple Icons has no such logo. Finds are cached in icons.json.
-    A logo with several colors is stored there by hand as {"view": [x, y, width, height], "paths": [[path, color], ...]}."""
+    A logo with several colors is stored there by hand as {"view": [x, y, width, height], "paths": [[path, color], ...]},
+    plus "defs" when a color is a gradient."""
     slug = slug_for(name)
     if slug not in cache:
         try:
@@ -234,7 +235,7 @@ def draw_icon(icon, x, y, size, theme, background):
         scale = size / max(w, h)
         paths = "".join(f'<path d="{path}" fill="{color}"/>' for path, color in icon["paths"])
         return (f'<g transform="translate({x + (size - w * scale) / 2:.2f},{y + (size - h * scale) / 2:.2f}) '
-                f'scale({scale:.4f}) translate({-left},{-top})">{paths}</g>')
+                f'scale({scale:.4f}) translate({-left},{-top})">{icon.get("defs", "")}{paths}</g>')
     path, color = icon["path"], icon["color"]
     low, high = sorted((luminance(color), luminance(background)))
     if (high + 0.05) / (low + 0.05) < 1.9 and color.upper() != "#F7DF1E":
