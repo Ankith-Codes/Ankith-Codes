@@ -16,7 +16,7 @@ Everything on the page is controlled from two files. You never need to touch the
 1. Open [README.md in edit mode](https://github.com/DevJarvis11/DevJarvis11/edit/main/README.md).
 2. Change something in the control panel at the top. Visitors don't see it on the profile.
 3. Click **Commit changes**.
-4. Wait about a minute, then reload the profile.
+4. Reload the profile after a minute. GitHub can keep showing the old images for about 5 minutes more.
 
 For the other wording, do the same in [scripts/build.py](https://github.com/DevJarvis11/DevJarvis11/edit/main/scripts/build.py).
 
@@ -40,6 +40,7 @@ For the other wording, do the same in [scripts/build.py](https://github.com/DevJ
 - A tool's logo is found by its name. If there is no logo, the name still shows.
 - A row with everything off is hidden.
 - The first contact that is on gets the highlighted button.
+- Everything written under `INTRO` and `LEFT CARD` shows on the page, up to the next name in capitals. Keep notes to yourself out of there.
 - Section and stat names must stay as they are. Only change their `[x]` or `[ ]`.
 
 ## The greeting at the top
@@ -120,6 +121,8 @@ To refresh now, open [Build profile](https://github.com/DevJarvis11/DevJarvis11/
 
 ## If the page doesn't change
 
+First give it 5 minutes and reload, because GitHub caches the images. If it is still the old version:
+
 1. Open the [Actions tab](https://github.com/DevJarvis11/DevJarvis11/actions). A red cross means the build stopped, and the profile stays as it was.
 2. Click the run and open the step with the red cross. The last lines say what is wrong:
 
@@ -131,6 +134,10 @@ To refresh now, open [Build profile](https://github.com/DevJarvis11/DevJarvis11/
 | `LEFT CARD has too much text` | Shorten the block next to the GIF |
 | `LEFT CARD is empty` | Write some text under `LEFT CARD`, or switch `side by side` off |
 | `README.md must keep one PAGE:START and one PAGE:END marker` | Restore those two lines at the bottom of `README.md` |
+| `README.md must start with the CONTROL PANEL comment` | Restore the top of `README.md`: the first line is `<!--` and the panel title is under it |
+| `control panel is missing: ...` | Restore the named line, such as `SECTIONS`, `STATS` or `CONTACT` |
 | `SyntaxError` | A quote or comma was removed in `scripts/build.py` |
+
+To undo a change, open the [history](https://github.com/DevJarvis11/DevJarvis11/commits/main/README.md), find the last good version and copy its control panel back.
 
 Don't edit the lines between `PAGE:START` and `PAGE:END` in `README.md`. They are rewritten on every build.
