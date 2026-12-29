@@ -5,7 +5,7 @@ Everything on the page is controlled from two files. You never need to touch the
 | I want to change | Edit this |
 |---|---|
 | What is shown: sections, stats, tools, contacts, layout | The control panel at the top of `README.md` |
-| The block next to the GIF: about me, currently | `LEFT CARD` in the control panel of `README.md` |
+| The block next to the GIF: about me, on my desk | `LEFT CARD` in the control panel of `README.md` |
 | Other wording: intro, section headings | The "your words" part at the top of `scripts/build.py` |
 | The GIF | Replace `assets/hero.gif` |
 | The blue | `accent` and `heat` in the "colors" part of `scripts/build.py` |
@@ -50,7 +50,7 @@ LEFT CARD
 # About me
 I engineer intelligent systems: **agentic AI and LLM apps**, from orchestration to deployment.
 
-# Currently
+# On my desk
 - Multi-agent systems, MCP and A2A
 - Advanced RAG and local LLMs
 ```
