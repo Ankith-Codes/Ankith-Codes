@@ -6,7 +6,8 @@ Everything on the page is controlled from two files. You never need to touch the
 |---|---|
 | What is shown: sections, stats, tools, contacts, layout | The control panel at the top of `README.md` |
 | The block next to the GIF: about me, on my desk | `LEFT CARD` in the control panel of `README.md` |
-| Other wording: intro, section headings | The "your words" part at the top of `scripts/build.py` |
+| The greeting at the top | `INTRO` in the control panel of `README.md` |
+| Other wording: section headings, long about me | The "your words" part at the top of `scripts/build.py` |
 | The GIF | Replace `assets/hero.gif` |
 | The blue | `accent` and `heat` in the "colors" part of `scripts/build.py` |
 
@@ -41,6 +42,21 @@ For the other wording, do the same in [scripts/build.py](https://github.com/DevJ
 - The first contact that is on gets the highlighted button.
 - Section and stat names must stay as they are. Only change their `[x]` or `[ ]`.
 
+## The greeting at the top
+
+Find `INTRO` in the control panel:
+
+```
+INTRO
+# Hey, I'm Ankith 👋
+Idea -> Agentic Systems -> Production
+```
+
+- The line that starts with `# ` is the big one. Every other line goes under it.
+- Write arrows as `->`. They are drawn as blue arrows.
+- Each line stays on one line. Long ones shrink to fit.
+- Don't write arrows as `-->` or `--->`. That ends the hidden control panel, so visitors would see it until the next build repairs it.
+
 ## The block next to the GIF
 
 Find `LEFT CARD` in the control panel and write what you like under it:
@@ -64,7 +80,6 @@ I engineer intelligent systems: **agentic AI and LLM apps**, from orchestration 
 - Put `**` around words to make them bright.
 - Add, remove, rename or reorder headings and points freely. Emojis work too.
 - The text shrinks or grows to fit. If there is far too much, the build stops and tells you.
-- Don't type `-->` in the text. It would end the control panel early.
 
 ## The other wording
 
@@ -72,7 +87,6 @@ It is at the top of `scripts/build.py`:
 
 | Name in the file | Where it shows |
 |---|---|
-| `INTRO` | The greeting and the two lines under it |
 | `ABOUT`, `FOCUS` | The long about me and current focus (side by side off) |
 | `HEADINGS` | The title and small label of each section |
 
@@ -113,6 +127,7 @@ To refresh now, open [Build profile](https://github.com/DevJarvis11/DevJarvis11/
 |---|---|
 | `unknown switch in SECTIONS or STATS` | A section or stat name was changed. Restore its spelling |
 | `CONTACT: ... needs ' = https://...'` | Add ` = ` and the full link after the contact's name |
+| `INTRO needs a line that starts with '# '` | Add the big line back, such as `# Hey, I'm Ankith` |
 | `LEFT CARD has too much text` | Shorten the block next to the GIF |
 | `LEFT CARD is empty` | Write some text under `LEFT CARD`, or switch `side by side` off |
 | `README.md must keep one PAGE:START and one PAGE:END marker` | Restore those two lines at the bottom of `README.md` |

@@ -28,7 +28,6 @@ GIF = "assets/hero.gif"
 
 # ---------------------------------------------------------------- your words
 
-INTRO = ("Hello World ! 👋, I'm Ankith", ["AI Stack Developer by Day ☀️", "Shipping ideas by Night 🌙"])
 HEADINGS = {  # section: (small label, title, line under it or "")
     "about me": ("WHO I AM", "About me", ""),
     "current focus": ("NOW", "Current focus", ""),
@@ -69,14 +68,14 @@ def read_panel(text):
     match = re.search(r"<!--(.*?)-->", text, re.S)
     if not match or "CONTROL PANEL" not in match.group(1):
         sys.exit("README.md must start with the CONTROL PANEL comment")
-    panel, group = {"LEFT CARD": []}, None
+    panel, group = {"INTRO": [], "LEFT CARD": []}, None
     for line in match.group(1).splitlines():
         line = line.strip()
         switch = re.match(r"\[\s*([xX]?)\s*\]\s*(.+)", line)
-        if re.fullmatch(r"(SECTIONS|LEFT CARD|STATS|CONTACT|STACK: .+)", line):
+        if re.fullmatch(r"(SECTIONS|INTRO|LEFT CARD|STATS|CONTACT|STACK: .+)", line):
             group = line
             panel[group] = []
-        elif group == "LEFT CARD":
+        elif group in ("INTRO", "LEFT CARD"):
             panel[group].append(line)
         elif switch and group:
             name, _, value = (part.strip() for part in switch.group(2).partition(" = "))
@@ -85,6 +84,12 @@ def read_panel(text):
     if missing:
         sys.exit(f"control panel is missing: {', '.join(sorted(missing))}")
     return panel
+
+
+def repair_arrows(text):
+    """An arrow typed as --> or ---> inside the control panel would end its comment early and show it to visitors."""
+    panel, end, rest = text.partition("\n-->\n")
+    return re.sub(r"--+>", "->", panel) + end + rest
 
 
 def read_card(lines):
@@ -309,13 +314,38 @@ def rich_text(x, y, text, size, leading, room, theme):
 # Every panel is drawn 1200 wide, and again 600 wide with larger text for phones.
 
 
-def intro(theme, w):
-    title, lines = INTRO
-    big, small, leading = (56, 23, 36) if w == 1200 else (38, 25, 38)
+def arrow_line(center, y, text, size, room, theme):
+    """One centered line in which -> becomes a blue arrow. It shrinks until it fits, so it never wraps."""
+    parts = [part.strip() for part in re.split(r"[-=]+>|→", text)]
+    while True:
+        arrow, gap = 1.9 * size, 0.6 * size
+        total = sum(width(part, "R", size) for part in parts) + (len(parts) - 1) * (arrow + 2 * gap)
+        if total <= room or size <= 10:
+            break
+        size -= 0.5
+    if len(parts) == 1:
+        return label(center, y, parts[0], "R", size, theme["muted"], 0, "middle")
+    x, middle, tip, body = center - total / 2, y - 0.33 * size, 0.27 * size, []
+    for i, part in enumerate(parts):
+        if i:
+            end = x + gap + arrow
+            body.append(f'<path d="M{x + gap:.1f} {middle:.1f}H{end:.1f}m{-tip:.1f} {-tip:.1f}l{tip:.1f} {tip:.1f}l{-tip:.1f} {tip:.1f}" '
+                        f'stroke="{theme["accent"]}" stroke-width="{size / 12:.1f}" stroke-linecap="round" stroke-linejoin="round"/>')
+            x = end + gap
+        w = width(part, "R", size)
+        body.append(label(x + w / 2, y, part, "R", size, theme["muted"], 0, "middle"))
+        x += w
+    return "".join(body)
+
+
+def intro(title, lines, theme, w):
+    big, small, leading, room = (56, 23, 36, 1120) if w == 1200 else (44, 26, 40, 560)
+    while width(title, "M", big, -0.035 * big) > room and big > 20:
+        big -= 1
     body = label(w / 2, 76, title, "M", big, theme["text"], -0.035 * big, "middle")
     for i, line in enumerate(lines):
-        body += label(w / 2, 128 + i * leading, line, "R", small, theme["muted"], 0, "middle")
-    return svg(w, 128 + len(lines) * leading, body, "MR")
+        body += arrow_line(w / 2, 130 + i * leading, line, small, room, theme)
+    return svg(w, 130 + len(lines) * leading, body, "MR")
 
 
 def heading(section, theme, w):
@@ -514,7 +544,7 @@ def picture(file, alt, size='width="100%"', phone=None, phone_size=""):
 
 
 def build():
-    text = README.read_text()
+    text = repair_arrows(README.read_text())
     start, end = "<!-- PAGE:START -->", "<!-- PAGE:END -->"
     if text.count(start) != 1 or text.count(end) != 1:
         sys.exit("README.md must keep one PAGE:START and one PAGE:END marker")
@@ -544,7 +574,11 @@ def build():
         blocks.append("\n\n".join([title, *images]))
 
     if "intro" in sections:
-        blocks.append(both("intro", " ".join([INTRO[0] + ".", *INTRO[1]]), intro))
+        title = next((line[2:].strip() for line in panel["INTRO"] if line.startswith("# ")), "")
+        lines = [line for line in panel["INTRO"] if line and not line.startswith("# ")]
+        if not title:
+            sys.exit("INTRO needs a line that starts with '# ', such as: # Hey, I'm Ankith")
+        blocks.append(both("intro", ". ".join([title, *lines]).replace("->", "→"), lambda theme, w: intro(title, lines, theme, w)))
 
     gif_alt = "Pixel art of a developer coding at night above a city"
     has_gif = (ROOT / GIF).exists()

@@ -23,6 +23,13 @@
   "# " starts a heading, "- " starts a key point, **bright** makes words stand out.
   The text resizes itself to fit.
 
+  INTRO is the greeting at the top. "# " starts the big line, every other line goes under it.
+  Write arrows as ->  (never with two dashes, that would end this panel).
+
+  INTRO
+  # Hey, I'm Ankith 👋
+  Idea -> Agentic Systems -> Production
+
   LEFT CARD
   # About me
   I engineer intelligent systems: **agentic AI, LLM apps and full-stack software**, from orchestration to deployment.
@@ -169,7 +176,7 @@
 <!-- PAGE:START -->
 <div align="center">
 
-<picture><source media="(prefers-color-scheme: dark) and (max-width: 700px)" srcset="./assets/dark/intro-phone.svg"><source media="(max-width: 700px)" srcset="./assets/light/intro-phone.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/intro.svg"><img src="./assets/light/intro.svg" width="100%" alt="Hello World ! 👋, I&#x27;m Ankith. AI Stack Developer by Day ☀️ Shipping ideas by Night 🌙"></picture>
+<picture><source media="(prefers-color-scheme: dark) and (max-width: 700px)" srcset="./assets/dark/intro-phone.svg"><source media="(max-width: 700px)" srcset="./assets/light/intro-phone.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/intro.svg"><img src="./assets/light/intro.svg" width="100%" alt="Hey, I&#x27;m Ankith 👋. Idea → Agentic Systems → Production"></picture>
 
 <picture><source media="(prefers-color-scheme: dark) and (max-width: 700px)" width="100%" srcset="./assets/dark/short-phone.svg"><source media="(max-width: 700px)" width="100%" srcset="./assets/light/short-phone.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/short.svg"><img src="./assets/light/short.svg" width="39.9%" alt="About me: I engineer intelligent systems: agentic AI, LLM apps and full-stack software, from orchestration to deployment. On my desk: Multi-agent systems, MCP and A2A. Advanced RAG and local LLMs. LLM evaluation and guardrails. Fine-tuning with LoRA / QLoRA."></picture><picture><source media="(max-width: 700px)" width="100%" srcset="./assets/hero.gif"><img src="./assets/hero.gif" width="60%" alt="Pixel art of a developer coding at night above a city"></picture>
 
