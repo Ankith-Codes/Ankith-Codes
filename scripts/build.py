@@ -5,7 +5,7 @@ Reads the [x] / [ ] switches, pulls live numbers from GitHub, draws the panels
 into assets/dark and assets/light, and rewrites the part of README.md between
 the PAGE markers. Standard library only.
 
-Run locally:  GH_TOKEN=$(gh auth token -u DevJarvis11) python3 scripts/build.py
+Run locally:  GH_TOKEN=$(gh auth token -u Ankith-Codes) python3 scripts/build.py
 In CI:        .github/workflows/profile.yml (every push to README.md, and daily)
 """
 
@@ -20,7 +20,7 @@ import urllib.request
 from html import escape
 from pathlib import Path
 
-LOGIN = "DevJarvis11"
+LOGIN = "Ankith-Codes"
 ROOT = Path(__file__).resolve().parent.parent
 README = ROOT / "README.md"
 ICON_CACHE = ROOT / "scripts" / "icons.json"

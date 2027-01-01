@@ -13,12 +13,12 @@ Everything on the page is controlled from two files. You never need to touch the
 
 ## Edit on GitHub (easiest)
 
-1. Open [README.md in edit mode](https://github.com/DevJarvis11/DevJarvis11/edit/main/README.md).
+1. Open [README.md in edit mode](https://github.com/Ankith-Codes/Ankith-Codes/edit/main/README.md).
 2. Change something in the control panel at the top. Visitors don't see it on the profile.
 3. Click **Commit changes**.
 4. Reload the profile after a minute. GitHub can keep showing the old images for about 5 minutes more.
 
-For the other wording, do the same in [scripts/build.py](https://github.com/DevJarvis11/DevJarvis11/edit/main/scripts/build.py).
+For the other wording, do the same in [scripts/build.py](https://github.com/Ankith-Codes/Ankith-Codes/edit/main/scripts/build.py).
 
 ## The control panel
 
@@ -95,7 +95,7 @@ Change only the text inside the quotes. Put `**` around words to make them brigh
 
 ## The GIF
 
-Open the [assets folder](https://github.com/DevJarvis11/DevJarvis11/tree/main/assets), choose **Add file > Upload files**, and upload the new one named exactly `hero.gif`.
+Open the [assets folder](https://github.com/Ankith-Codes/Ankith-Codes/tree/main/assets), choose **Add file > Upload files**, and upload the new one named exactly `hero.gif`.
 Use a 16:9 GIF, such as 1920 x 1080, so it lines up with the card next to it.
 
 ## Edit on your computer
@@ -111,19 +111,19 @@ git push
 GitHub rebuilds the page after the push. To see the result before pushing, run this and open the images in `assets/`:
 
 ```bash
-GH_TOKEN=$(gh auth token -u DevJarvis11) python3 scripts/build.py
+GH_TOKEN=$(gh auth token -u Ankith-Codes) python3 scripts/build.py
 ```
 
 ## What updates by itself
 
 The heatmap, stats and rank refresh once a day, at about 7:47 AM India time.
-To refresh now, open [Build profile](https://github.com/DevJarvis11/DevJarvis11/actions/workflows/profile.yml) and choose **Run workflow**.
+To refresh now, open [Build profile](https://github.com/Ankith-Codes/Ankith-Codes/actions/workflows/profile.yml) and choose **Run workflow**.
 
 ## If the page doesn't change
 
 First give it 5 minutes and reload, because GitHub caches the images. If it is still the old version:
 
-1. Open the [Actions tab](https://github.com/DevJarvis11/DevJarvis11/actions). A red cross means the build stopped, and the profile stays as it was.
+1. Open the [Actions tab](https://github.com/Ankith-Codes/Ankith-Codes/actions). A red cross means the build stopped, and the profile stays as it was.
 2. Click the run and open the step with the red cross. The last lines say what is wrong:
 
 | Message | Fix |
@@ -138,6 +138,6 @@ First give it 5 minutes and reload, because GitHub caches the images. If it is s
 | `control panel is missing: ...` | Restore the named line, such as `SECTIONS`, `STATS` or `CONTACT` |
 | `SyntaxError` | A quote or comma was removed in `scripts/build.py` |
 
-To undo a change, open the [history](https://github.com/DevJarvis11/DevJarvis11/commits/main/README.md), find the last good version and copy its control panel back.
+To undo a change, open the [history](https://github.com/Ankith-Codes/Ankith-Codes/commits/main/README.md), find the last good version and copy its control panel back.
 
 Don't edit the lines between `PAGE:START` and `PAGE:END` in `README.md`. They are rewritten on every build.

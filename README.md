@@ -167,7 +167,7 @@
 
   CONTACT
   [x] Email = mailto:ankithm111@gmail.com
-  [x] GitHub = https://github.com/DevJarvis11
+  [x] GitHub = https://github.com/Ankith-Codes
   [x] LinkedIn = https://www.linkedin.com/in/ankith-lkedin/
   [x] X = https://x.com/he_Zenin
 -->
@@ -198,7 +198,7 @@
 
 <picture><source media="(prefers-color-scheme: dark) and (max-width: 700px)" srcset="./assets/dark/title-contact-phone.svg"><source media="(max-width: 700px)" srcset="./assets/light/title-contact-phone.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/title-contact.svg"><img src="./assets/light/title-contact.svg" width="100%" alt="Let&#x27;s build something"></picture>
 
-<a href="mailto:ankithm111@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/link-gmail.svg"><img src="./assets/light/link-gmail.svg" height="46" alt="Email"></picture></a>&nbsp;<a href="https://github.com/DevJarvis11"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/link-github.svg"><img src="./assets/light/link-github.svg" height="46" alt="GitHub"></picture></a>&nbsp;<a href="https://www.linkedin.com/in/ankith-lkedin/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/link-linkedin.svg"><img src="./assets/light/link-linkedin.svg" height="46" alt="LinkedIn"></picture></a>&nbsp;<a href="https://x.com/he_Zenin"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/link-x.svg"><img src="./assets/light/link-x.svg" height="46" alt="X"></picture></a>
+<a href="mailto:ankithm111@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/link-gmail.svg"><img src="./assets/light/link-gmail.svg" height="46" alt="Email"></picture></a>&nbsp;<a href="https://github.com/Ankith-Codes"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/link-github.svg"><img src="./assets/light/link-github.svg" height="46" alt="GitHub"></picture></a>&nbsp;<a href="https://www.linkedin.com/in/ankith-lkedin/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/link-linkedin.svg"><img src="./assets/light/link-linkedin.svg" height="46" alt="LinkedIn"></picture></a>&nbsp;<a href="https://x.com/he_Zenin"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/link-x.svg"><img src="./assets/light/link-x.svg" height="46" alt="X"></picture></a>
 
 </div>
 <!-- PAGE:END -->
